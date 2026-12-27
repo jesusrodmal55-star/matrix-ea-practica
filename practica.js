@@ -1,0 +1,36 @@
+/* Modo de práctica: personas y movimientos inventados sobre los precios que se cobran hoy */
+function genera(R){let z=77;const rnd=()=>(z=(z*1664525+1013904223)>>>0)/4294967296,el=a=>a[Math.floor(rnd()*a.length)],N='Ana Beatriz Carlos Diana Ernesto Fabiola Gerardo Hilda Ignacio Julia Kevin Lorena Miguel Nadia Óscar Patricia Raúl Sofía Tomás Víctor Ximena Bruno Celia Damián Estela Hugo Irma Joel'.split(' '),A='Aquino Bautista Cabrera Díaz Espinosa Flores Guzmán Hernández Jiménez Luna Martínez Núñez Ortiz Pacheco Reyes Santiago Toledo Vásquez Zárate Morales'.split(' '),us=new Set(),nom=()=>{let n;do n=`${el(N)} ${el(A)} ${el(A)}`;while(us.has(n));us.add(n);return n};
+ const men=EM.golden.cat.filter(c=>c.t==='Membresía'&&c.k!=='anu'),PQ={bas:'Básico',piso:'Piso',n2:'Natación 2 días',n3:'Natación 3 días',n5:'Natación 5 días',fbas:'Básico fidelidad',fpiso:'Piso fidelidad',f2:'Natación 2 días fidelidad',f3:'Natación 3 días fidelidad'},so=Array.from({length:56},()=>({n:nom(),c:el(men.filter(c=>PQ[c.k]))}));
+ R.mov=[];R.soc=[];R.cxc=[];let fol=5000;const pon=(e,f,con,des,m,fp)=>R.mov.push([e,f,'in',con,des,m,fp==='Efectivo'?'Efectivo':'Bancos',ctaDe(e,fp),fp==='Efectivo'?'':fp,String(fol)]),forma=()=>{const x=rnd();return x<.35?'Efectivo':x<.7?'Tarjeta':'Transferencia'};
+ so.forEach((s,i)=>{const d=(i*7)%26+1,a='2026-11-'+String(d).padStart(2,'0'),b='2026-12-'+String(d).padStart(2,'0'),y=i%6!==0;fol++;pon('golden',a,'Mensualidad',s.n,s.c.p,forma());if(y){fol++;pon('golden',b,'Mensualidad',s.n,s.c.p,forma())}R.soc.push([s.n,PQ[s.c.k],a,y?b:a,s.c.p])});
+ /* gente que se acaba de inscribir */for(let i=0;i<5;i++){const n=nom(),c=EM.golden.cat[[0,2,3,0,2][i]],f='2026-12-'+(20+i);fol++;pon('golden',f,'Mensualidad',n,c.p,'Tarjeta');R.soc.push([n,PQ[c.k],f,f,c.p])}
+ const cl={golden:EM.golden.cat.filter(c=>c.v).slice(0,14),playcell:EM.playcell.cat.filter(c=>c.v),self:EM.self.cat.filter(c=>!c.ej).slice(0,9),euro:EM.euro.cat.filter(c=>c.k!=='ins').slice(0,6),uep:EM.uep.cat.filter(c=>c.k!=='lic').slice(0,4),tdp:EM.tdp.cat},CO={golden:'Tienda',playcell:'Recargas',self:'Servicios'};
+ for(let q=0;q<56;q++){const f=new Date(Date.UTC(2026,10,1+q)).toISOString().slice(0,10);for(const e in cl){const n={golden:7,playcell:5,self:3,euro:3,uep:1,tdp:1}[e];for(let i=0;i<n;i++){const c=el(cl[e]);fol++;const ma=e==='euro'?'E0':'T0';pon(e,f,CO[e]||c.n,e==='golden'||e==='self'?c.n:e==='playcell'?(c.t==='Recarga'?'':nom()):e==='uep'?'UEA-'+(100+Math.floor(rnd()*99)):ma+(e==='tdp'?'0':'')+(e==='tdp'?10+Math.floor(rnd()*80):400+Math.floor(rnd()*90)),c.p,forma())}}}
+ for(let i=0;i<14;i++){const cu=el([257,312,317,340,375,414]),nt=el([24,36]),np=2+Math.floor(rnd()*(nt-6));R.cxc.push({emp:'playcell',n:nom(),con:i%3?'Teléfono a crédito':'Tablet a crédito',tot:cu*nt,ab:cu*np,v:addD(HOY,i%4?3+i:-4-i),cu,np,nt})}
+ for(let i=0;i<9;i++)R.cxc.push({emp:'euro',n:'E0'+(410+i*7),con:['Primaria','Secundaria','Preescolar'][i%3],tot:4794*(1+i%3),ab:0,v:''});for(let i=0;i<5;i++)R.cxc.push({emp:'tdp',n:'T00'+(20+i*6),con:'Jugador',tot:2000*(1+i%2),ab:0,v:''});
+ R.crm=Array.from({length:18},(_,i)=>[nom(),i%3?0:1])}
+/* cada empresa con su gerente, ventas y personal; sin administración general */
+function usuariosP(){USR.splice(0,1);EMP.forEach(e=>{for(const[r,n]of[['gerente','Gerente'],['ventas','Ventas']])if(!USR.some(u=>u.id===r+'.'+e.id))USR.push({id:r+'.'+e.id,n:n+' de '+(e.corto||e.n),rol:r,e:[e.id]})})}
+/* pasos guiados: se marcan solos al hacerlos */
+const ECH=()=>{try{return JSON.parse(localStorage.getItem('mx-pasos'))||[]}catch(_){return[]}};let hechoL=null;const paso=k=>{if(!RE?.prac)return;hechoL??=ECH();if(!hechoL.includes(k)){hechoL.push(k);try{localStorage.setItem('mx-pasos',JSON.stringify(hechoL))}catch(_){}avance()}};
+const yaP=k=>(hechoL??=ECH()).includes(k),ev=(t,f=()=>true)=>EV.some(e=>e.t===t&&f(e));
+const PASOS={Vendedor:[
+ ['Elige qué empresas quieres vender','Desliza a la derecha las que sí.',()=>V.si.length>0&&V.p!=='swipe'],
+ ['Regístrate','Toca Llenar con datos y documentos de muestra. No uses los tuyos.',()=>!!V.n],
+ ['Manda una venta de Golden','Membresía básica, $1,790. Recuerda el nombre de tu cliente.',()=>ev('venta',e=>e.emp==='golden'&&!e.pr)],
+ ['Revisa de dónde sale tu dinero','Toca Dinero, abajo.',()=>yaP('plata')],
+ ['Recibe tu comisión','Pasa a Gerente y cobra esa venta, abajo te decimos cómo.',()=>W.sol.some(s=>s.ven===V.n&&s.est==='si')]],
+Gerente:[
+ ['Cobra la venta que mandaste','En Golden, agrega Membresía básica e Inscripción ($1,790) y escribe el mismo nombre del cliente. La venta se confirma sola.',()=>W.sol.some(s=>s.emp==='golden'&&!s.pr&&s.est==='si')],
+ ['Busca un producto y cóbralo','Escribe "epura" en el buscador.',()=>ev('cobro',e=>e.l.some(l=>/^g\d/.test(l.k)))],
+ ['Cobra por transferencia','Elige la cuenta y escribe la referencia.',()=>ev('cobro',e=>e.pg.some(g=>g.fp==='Transferencia'&&g.ref))],
+ ['Divide un pago en dos','Mitad en efectivo, mitad con tarjeta.',()=>ev('cobro',e=>e.pg.length>1)],
+ ['Cobra con goola','Muestra el QR.',()=>ev('cobro',e=>e.pg.some(g=>g.med==='Goola'))],
+ ['Revisa ventas con dudas','Toca Mandar ventas de prueba y confirma o rechaza una.',()=>ev('si')||ev('no')],
+ ['Cuenta un producto','En Inventario.',()=>ev('cnt')],
+ ['Abre el estado de cuenta de un cliente','En Clientes, toca a una persona y copia su estado de cuenta.',()=>yaP('cta')],
+ ['Asigna una burbuja','En KPIs.',()=>ev('bur')]]};
+const cuantos=()=>{const l=Object.values(PASOS).flat();let n=0;for(const p of l)try{n+=!!p[2]()}catch(_){}return[n,l.length]},hechos=()=>cuantos().join(' de ');let antes=-1;
+function avance(){if(!RE?.prac)return;const[n,t]=cuantos();if(antes>=0&&n>antes&&n<t){const b=document.querySelector('#demo .pr');if(b){const r=b.getBoundingClientRect();salpica(r.left+r.width/2,r.top,['#FFC83D','#8FE0B4','#fff'],12)}}if(antes>=0&&n===t&&antes<t)setTimeout(()=>{salpica(innerWidth/2,innerHeight/2,['#FFC83D','#8FE0B4','#7F8BE8'],40);toast('Terminaste toda la práctica.')},500);antes=n;demo()}
+function practica(){const q=S.v==='sis'?'Gerente':'Vendedor',or=q==='Vendedor'?['Vendedor','Gerente']:['Gerente','Vendedor'];hoja(`<h2>Práctica</h2><p class="mut">Haz cada paso y se marca solo. Nada de lo que captures aquí es de verdad.</p>${or.map(r=>`<div><h3 style="margin:8px 0 2px">Como ${r.toLowerCase()}</h3>${PASOS[r].map(([t,d,f],i)=>{const y=!!f();return `<div class="paso ${y?'ya':''}"><i>${y?'✓':i+1}</i><div><b>${t}</b><br><span class="mut sm">${d}</span></div></div>`}).join('')}</div>`).join('')}<label>¿Qué te faltó o qué no entendiste?<textarea id="fal" rows="3" style="padding:12px" placeholder="Escríbelo como te salga"></textarea></label><button class="b w" data-a="copia">Copiar para mandarlo por WhatsApp</button><button data-cierra style="justify-self:center">Cerrar</button>`);$('hoja').querySelector('[data-cierra]').blur?.();$('hoja').firstElementChild.scrollTop=0}
+function copia(){const x=$('fal').value.trim();if(!x){$('fal').focus();return toast('Escribe algo primero.')}const m=`Matrix EA, práctica (${hechos()} pasos): ${x}`;navigator.clipboard.writeText(m).then(()=>toast('Copiado. Pégalo en WhatsApp.')).catch(()=>{$('fal').value=m;$('fal').select();toast('Mantén presionado para copiar.')})}

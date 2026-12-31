@@ -273,12 +273,108 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:600px){.stack-t thead{display:none}.stack-t tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack-t td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:10px}.stack-t td::before{content:attr(data-l);color:var(--muted);font-size:13px}.stack-t td.n{text-align:right}}
 .auth{max-width:420px;margin:0 auto;padding:44px 18px 40px}
 .brand.big{justify-content:center;margin-bottom:6px}.brand.big svg{width:58px;height:58px}.brand.big .word{font-size:42px}
+
+/* ===== marca v2: celular primero ===== */
+:root{--patc:#9C1C3B;--pato:.06;--sh:0 1px 2px rgba(29,25,24,.05),0 10px 28px -14px rgba(116,18,41,.28)}
+:root[data-theme=dark]{--patc:#E7728C;--pato:.05;--sh:0 1px 0 rgba(255,255,255,.04),0 12px 30px -16px rgba(0,0,0,.8)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--patc:#E7728C;--pato:.05;--sh:0 1px 0 rgba(255,255,255,.04),0 12px 30px -16px rgba(0,0,0,.8)}}
+body{font-size:17px}
+.app{isolation:isolate}
+.app::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--patc);opacity:var(--pato);filter:blur(.7px);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M7 65H65V7H20V52H52V20H34V38' fill='none' stroke='%23000' stroke-width='5'/%3E%3C/svg%3E") 0 0/72px 72px repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M7 65H65V7H20V52H52V20H34V38' fill='none' stroke='%23000' stroke-width='5'/%3E%3C/svg%3E") 0 0/72px 72px repeat}
+.app::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--bg) 55%,transparent) 340px,color-mix(in srgb,var(--bg) 70%,transparent) 100%)}
+main{position:relative}
+/* encabezado de marca */
+.top{background:var(--grana);color:#fff;border-bottom:0;backdrop-filter:none;padding:12px 16px 12px 18px}
+.top .word{color:#fff;font-size:26px}
+.top .brand svg{width:38px;height:38px}
+.top .chip{background:rgba(255,255,255,.16);color:#fff}
+.top .icon:hover{background:rgba(255,255,255,.14)}
+.top .bell b{background:var(--oro);color:#1D1918;box-shadow:0 0 0 2px var(--grana)}
+/* héroe de inicio */
+.hero{position:relative;overflow:hidden;margin:-16px -16px 0;padding:6px 22px 64px;color:#fff;background:linear-gradient(180deg,var(--grana) 0%,var(--grana-d) 100%);border-radius:0 0 34px 34px}
+.hero .fret{position:absolute;inset:0;width:100%;height:100%;opacity:.07}
+.hero>*{position:relative}
+.hero .hello{margin:6px 0 18px;color:rgba(255,255,255,.82);font-size:17px}
+.hero .hello strong{color:#fff}
+.hero .lbl{font-size:14px;opacity:.85;letter-spacing:.02em}
+.hero .amt{font-family:Fraunces,serif;font-size:clamp(54px,16vw,66px);line-height:1;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.hero .amt small{font-family:Manrope,sans-serif;font-size:18px;font-weight:600;margin-left:8px;opacity:.85}
+.hero .eq{font-size:14px;opacity:.78}
+.qa-card{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:-42px 4px 0;padding:14px 8px;border-radius:26px;background:var(--card);box-shadow:var(--sh),0 18px 40px -20px rgba(116,18,41,.45)}
+.qa-card button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 2px;font-size:14px;font-weight:700;border-radius:18px}
+.qa-card button span{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:var(--chip);color:var(--grana)}
+.qa-card button:active span{transform:scale(.94)}
+.qa-card .ic{width:25px;height:25px}
+:root[data-theme=dark] .qa-card button span{color:#F0A3B4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qa-card button span{color:#F0A3B4}}
+/* tarjetas suaves y redondeadas */
+.card,.bz,.pc,.kpi,.search,.map{border-color:transparent;box-shadow:var(--sh)}
+.card{border-radius:24px;padding:18px}
+.bal{border-radius:28px}
+.empty{border-radius:22px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.sec-h{margin:32px 0 14px}
+h2{font-size:22px}
+.icon.sm{width:40px;height:40px;background:var(--card);border-color:transparent;box-shadow:var(--sh)}
+.ev{height:200px;border-radius:26px;flex-basis:86%}
+.ev-tx{left:18px;bottom:18px}
+.ev-tx strong{font-size:24px}
+.ev-tx span{font-size:14px}
+.bz{flex:0 0 172px;border-radius:22px}
+.bz .cv{height:104px}
+.bz div.t{padding:12px 14px 14px}
+.bz strong{font-size:16px}.bz span{font-size:13px}
+.pc{border-radius:22px}
+.pc .t{padding:12px 14px 14px}
+.pc strong{font-size:15.5px}
+.pc .p b{font-size:20px}
+.map{border-radius:26px}
+.chip{min-height:40px;padding:8px 16px;font-size:15px}
+.btn{min-height:54px;border-radius:18px;font-size:16.5px}
+.btn.sm{min-height:50px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{min-height:52px;border-radius:16px}
+.seg{border-radius:18px}.seg button{min-height:46px;font-size:14px;border-radius:14px}
+.li{padding:14px 0}.li .mid strong{font-size:16px}.li .mid span{font-size:14px}
+.li .av{width:48px;height:48px}
+.note{border-radius:20px}
+.radio{border-radius:20px;padding:16px}
+/* barra inferior flotante */
+.tabs{bottom:calc(10px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 20px));padding:6px 6px;border:0;border-radius:28px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);box-shadow:0 14px 40px -12px rgba(29,25,24,.35),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
+.tabs button{min-height:58px;font-size:12.5px;border-radius:20px}
+.tabs button .ic{width:25px;height:25px}
+.tabs button.on{background:var(--chip)}
+.tabs .pay{background:none!important}
+.tabs .pay{margin-top:-30px}
+.tabs .pay span.o{width:66px;height:66px;border:5px solid var(--bg)}
+main{padding-bottom:140px}
+/* hojas */
+.panel{border-radius:30px 30px 0 0;padding-top:26px}
+.panel::before{content:"";position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}
+.toast{border-radius:20px}
+/* pantalla de entrada */
+.app.authv{background:transparent;box-shadow:none}
+.app.authv::before,.app.authv::after{display:none}
+.authv .auth{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:calc(36px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+.authv .brand.big .word{color:#fff;font-size:48px}
+.authv .brand.big svg{width:66px;height:66px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.25))}
+.authv .tagline{color:rgba(255,255,255,.85)!important;font-size:17px}
+.authv .seg{background:rgba(255,255,255,.16)}
+.authv .seg button{color:#fff}
+.authv .seg button.on{background:#fff;color:var(--grana);box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.authv .card{border-radius:28px;padding:22px 20px;box-shadow:0 30px 60px -24px rgba(20,4,10,.6)}
+.authv .foot{color:rgba(255,255,255,.75)!important}
+.authv .empty{background:rgba(255,255,255,.92);color:#1D1918}
+.authv .auth>p.muted{color:rgba(255,255,255,.8)}
+@media(min-width:600px){.app:not(.authv):not(.wide){margin-top:0}}
+.seg:has(>:nth-child(5)){display:flex;overflow-x:auto;scrollbar-width:none}.seg:has(>:nth-child(5))>button{flex:1 0 auto;padding:0 14px}
+.outside{opacity:.12;filter:blur(.8px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <svg class="outside" aria-hidden="true" width="100%" height="100%"><defs><pattern id="fp0" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M6 58H58V6H18V46H46V18H30V34" fill="none" stroke="#fff" stroke-width="4"/></pattern></defs><rect width="100%" height="100%" fill="url(#fp0)"/></svg>
-<div class="app" id="app"><header class="top"><div class="brand"><span class="word">Goola</span></div></header><main><p class="muted">Cargando Goola…</p></main></div>
+<div class="app authv" id="app"><main><div class="auth"><div class="brand big"><span class="word">Goola</span></div><p class="muted tagline" style="text-align:center">Cargando…</p></div></main></div>
 <div id="sheet" hidden></div>
 <div id="toasts" aria-live="polite"></div>
 <script src="lib/supabase.js"></script>
@@ -311,6 +407,9 @@ const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',store:'
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const LOGO='<svg viewBox="0 0 48 48" aria-label="Goola"><rect width="48" height="48" rx="13" fill="#9C1C3B"/><path d="M35 13H13v22h22V24H24v6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/><path d="M30 6.5h6v6h6" fill="none" stroke="#D99A1E" stroke-width="3"/></svg>';
+const LOGO_W='<svg viewBox="0 0 48 48" aria-label="Goola"><rect width="48" height="48" rx="13" fill="#fff"/><path d="M35 13H13v22h22V24H24v6" fill="none" stroke="#9C1C3B" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/><path d="M30 6.5h6v6h6" fill="none" stroke="#D99A1E" stroke-width="3"/></svg>';
+const ALK={monto_alto:'Movimiento grande',muchas_transferencias:'Muchas transferencias seguidas',muchos_registros:'Muchos registros hoy',posible_granja:'Posible granja de cuentas',retiro_revisar:'Revisa este cambio a pesos'};
+const capName=s=>String(s||'').split(' ').map(w=>w?w[0].toLocaleUpperCase('es')+w.slice(1):w).join(' ');
 const FRET='<svg class="fret" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="fpb" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M4 40H40V4H12V32H32V12H22V22" fill="none" stroke="#fff" stroke-width="3.2"/></pattern></defs><rect width="400" height="160" fill="url(#fpb)"/></svg>';
 
 /* ---------- ilustraciones propias por giro ---------- */
@@ -411,7 +510,7 @@ function saveConfig(patch){S.config={...S.config,...patch};return R('admin_set_c
 const feeOf=()=>{const f=num(S.config.cashoutFee??25);return f>=0&&f<=90?Math.round(f):25};
 const MIN_OUT=100;
 function cashoutSheet(acct){const isB=acct.startsWith('b:');const b0=Math.floor(bal(acct));S._coAcct=acct;S.coMethod='transferencia';
-  sheet(`<h3>Cambiar goolas a pesos</h3><p class="muted" style="margin:0 0 12px">${isB?esc(bizName(acct.slice(2))):'Tu saldo'}: ${fmt(b0)} goolas · comisión del ${feeOf()}%</p><div class="stack"><label>Goolas a cambiar<input id="coAmt" class="big-in" type="number" min="${MIN_OUT}" max="${b0}" inputmode="numeric" placeholder="0"></label><div class="calc" id="coCalc"></div><span style="font-size:14px;font-weight:600">¿Cómo quieres recibirlo?</span><div class="seg" style="margin:0">${[['transferencia','Transferencia'],['efectivo','Efectivo en oficina']].map(([v,l])=>`<button class="${v==='transferencia'?'on':''}" data-act="coM" data-v="${v}">${l}</button>`).join('')}</div><p class="muted small" style="margin:0">Mínimo ${MIN_OUT} goolas. Goola revisa cada solicitud y te avisa cuando la paga. En el piloto no se mueve dinero real.</p><button class="btn" data-act="coGo">${ic('cash')}Solicitar cambio a pesos</button></div>`);coCalc()}
+  sheet(`<h3>Cambiar goolas a pesos</h3><p class="muted" style="margin:0 0 12px">${isB?esc(bizName(acct.slice(2))):'Tu saldo'}: ${fmt(b0)} goolas · comisión del ${feeOf()}%</p><div class="stack"><label>Goolas a cambiar<input id="coAmt" class="big-in" type="number" min="${MIN_OUT}" max="${b0}" inputmode="numeric" placeholder="0"></label><div class="calc" id="coCalc"></div><span style="font-size:14px;font-weight:600">¿Cómo quieres recibirlo?</span><div class="seg" style="margin:0">${[['transferencia','Transferencia'],['efectivo','Efectivo en oficina']].map(([v,l])=>`<button class="${v==='transferencia'?'on':''}" data-act="coM" data-v="${v}">${l}</button>`).join('')}</div><p class="muted small" style="margin:0">Mínimo ${MIN_OUT} goolas.${isB?'':' Los goolas de bienvenida no se cambian a pesos.'} Goola revisa cada solicitud y te avisa cuando la paga. En el piloto no se mueve dinero real.</p><button class="btn" data-act="coGo">${ic('cash')}Solicitar cambio a pesos</button></div>`);coCalc()}
 function coCalc(){const el=$('#coCalc');if(!el)return;const g=Math.max(0,Math.round(num($('#coAmt')?.value)));const fee=Math.round(g*feeOf()/100);el.innerHTML=`<div><span>Cambias</span><span>${fmt(g)} goolas</span></div><div class="bonus"><span>Comisión ${feeOf()}%</span><span>−$${fmt(fee)}</span></div><div class="tot"><span>Recibes</span><span>$${fmt(g-fee)} MXN</span></div>`}
 function coList(acct){const ws=S.cashouts.filter(x=>x.acct===acct).sort((a,b)=>num(b.ts)-num(a.ts));if(!ws.length)return '';return `<div class="sec-h"><h2>Cambios a pesos</h2></div><div class="card list">${ws.slice(0,20).map(w=>`<div class="li"><div class="av">${ic('cash')}</div><div class="mid"><strong>$${fmt(w.mxn)} MXN</strong><span>${fmt(w.goolas)} goolas · comisión $${fmt(w.fee)} · ${esc(ago(w.ts))}</span></div>${pillOf(w.status)}</div>`).join('')}</div>`}
 
@@ -478,6 +577,7 @@ const prodImg=(p,v=0)=>{const ph=safeImg(p.photo);return ph?`<img src="${ph}" al
 const bizChip=b=>`<button class="bz" data-act="openBiz" data-id="${esc(b.id)}"><div class="cv">${cover(b,1)}</div><div class="t"><strong>${esc(b.name)}</strong><span>${esc(b.giro)}</span><div>${rateHtml(b)}</div></div></button>`;
 const prodCard=p=>{const b=bizById(p.biz);return `<button class="pc" data-act="openProd" data-id="${esc(p.id)}"><div class="cv">${p.kind==='servicio'?'<span class="badge">Servicio</span>':''}${prodImg(p)}</div><div class="t"><strong>${esc(p.title)}</strong><span class="b">${esc(b?.name)}</span><span class="p"><b>${fmt(p.price)}</b> goolas</span></div></button>`};
 const evCard=(e,dup)=>`<button class="ev" data-act="openEv" data-id="${esc(e.id)}" ${dup?'aria-hidden="true" tabindex="-1"':''}><div class="ev-art">${art(e.art||'greca',num(e.v))}</div><div class="ev-tx"><span class="ev-tag">${esc(bizName(e.biz)||'Goola')}</span><strong>${esc(e.title)}</strong><span>${esc(e.sub)}</span></div></button>`;
+function heroBal(b,hello){return `<section class="hero">${FRET}${hello?`<p class="hello">Hola, <strong>${esc(hello)}</strong></p>`:'<div style="height:14px"></div>'}<span class="lbl">Tu saldo</span><div class="amt">${fmt(b)}<small>goolas</small></div><span class="eq">1 goola = $1 en consumo dentro de la red</span></section><div class="qa-card"><button data-act="buy"><span>${ic('buy')}</span>Comprar</button><button data-act="sendStart"><span>${ic('send')}</span>Enviar</button><button data-act="go" data-tab="pagar" data-mode="scan"><span>${ic('cam')}</span>Pagar</button><button data-act="go" data-tab="pagar" data-mode="mi"><span>${ic('qr')}</span>Mi QR</button></div>`}
 function balanceCard(b){return `<div class="bal">${FRET}<span class="lbl">Tu saldo</span><div class="amt">${fmt(b)}<small>goolas</small></div><span class="eq">1 goola = $1 en consumo dentro de la red</span><div class="qa"><button data-act="buy">${ic('buy')}Comprar</button><button data-act="sendStart">${ic('send')}Enviar</button><button data-act="go" data-tab="pagar" data-mode="scan">${ic('cam')}Pagar</button><button data-act="go" data-tab="pagar" data-mode="mi">${ic('qr')}Mi QR</button></div></div>`}
 const KL={emision:'Goolas de prueba',comision:'Comisión de Matrix EA',retiro:'Cambio a pesos',retiro_rev:'Cambio a pesos rechazado',trueque:'Trueque entre negocios',devolucion:'Devolución',compra:'Compra de goolas',venta_caja:'Compra en caja',pago:'Pago con QR',pedido:'Compra en el mercado',evento:'Boleto de evento',transfer:'Transferencia',bono:'Saldo de prueba'};
 function txRow(t,acct){const inn=t.to===acct;const other=inn?t.from:t.to;const label=t.concept||KL[t.kind]||'Movimiento';return `<button class="li" data-act="txInfo" data-id="${esc(t.id)}"><div class="av">${ic(t.kind==='trueque'?'swap':inn?'buy':'send')}</div><div class="mid"><strong>${esc(label)}</strong><span>${esc(acctName(other))} · ${esc(when(t.ts))}</span></div><span class="amt-p ${inn?'in':''}">${inn?'+':'−'}${fmt(t.amount)}</span></button>`}
@@ -487,11 +587,11 @@ const pillOf=s=>({pendiente:'<span class="pill wait">Pendiente</span>',aprobado:
 function header(){
   const unread=S.notifs.filter(n=>n.to===S.uid&&!n.read).length;
   const lbl={usuario:'Usuario',negocio:'Negocio',admin:'Admin'}[S.role];
-  return `<header class="top"><div class="brand">${LOGO}<span class="word">Goola</span></div><div class="top-r">${rolesAvail().length>1?`<button class="chip" data-act="roles" aria-label="Cambiar de modo">${lbl}${ic('chev')}</button>`:''}<button class="icon" data-act="feedback" aria-label="Buzón de quejas y sugerencias">${ic('chat')}</button><button class="icon bell" data-act="notifs" aria-label="Notificaciones">${ic('bell')}${unread?`<b>${unread}</b>`:''}</button></div></header>`;
+  return `<header class="top"><div class="brand">${LOGO_W}<span class="word">Goola</span></div><div class="top-r">${rolesAvail().length>1?`<button class="chip" data-act="roles" aria-label="Cambiar de modo">${lbl}${ic('chev')}</button>`:''}<button class="icon" data-act="feedback" aria-label="Buzón de quejas y sugerencias">${ic('chat')}</button><button class="icon bell" data-act="notifs" aria-label="Notificaciones">${ic('bell')}${unread?`<b>${unread}</b>`:''}</button></div></header>`;
 }
 function vInicio(){
   const evs=allEvents();const pick=allProds().filter((p,i)=>i%4===0).slice(0,4);
-  return `<p class="hello">Hola, <strong>${esc(first(S.name)||'bienvenido')}</strong></p>${balanceCard(bal(me()))}
+  return `${heroBal(bal(me()),capName(first(S.name))||'bienvenido')}
   <div class="sec-h"><h2>Eventos y promociones</h2><div class="car-nav"><button class="icon sm" data-act="carPrev" aria-label="Anterior">${ic('left')}</button><button class="icon sm" data-act="carNext" aria-label="Siguiente">${ic('right')}</button></div></div>
   <div class="car" id="car" aria-label="Eventos y promociones">${evs.map(e=>evCard(e,false)).join('')}${evs.map(e=>evCard(e,true)).join('')}</div>
   <div class="sec-h"><h2>Negocios del consorcio</h2><button class="link" data-act="go" data-tab="mercado">Ver catálogo</button></div>
@@ -501,7 +601,7 @@ function vInicio(){
 }
 function vMercado(){
   const cats=['Todos',...new Set(allBiz().map(b=>b.giro))];
-  return `<h1 style="font-size:30px;margin:4px 0 14px">Mercado</h1><div class="search">${ic('search')}<input id="q" type="search" placeholder="Busca productos, servicios o negocios" value="${esc(S.search)}" autocomplete="off" aria-label="Buscar"></div>
+  return `<h1 style="font-size:30px;margin:4px 0 14px">Mercado</h1><div class="search">${ic('search')}<input id="q" type="search" placeholder="Busca productos o negocios" value="${esc(S.search)}" autocomplete="off" aria-label="Buscar"></div>
   <div class="chips">${cats.map(c=>`<button class="chip ${S.cat===c?'on':''}" data-act="cat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><p class="count" id="count"></p><div class="grid" id="grid"></div>`;
 }
 function renderGrid(){const g=$('#grid');if(!g)return;const q=norm(S.search);
@@ -514,13 +614,13 @@ function vPagar(){
   const head=`<div class="seg" role="tablist"><button class="${mode==='scan'?'on':''}" data-act="payMode" data-m="scan">Escanear y pagar</button><button class="${mode==='mi'?'on':''}" data-act="payMode" data-m="mi">Mi QR</button></div>`;
   if(mode==='mi'){const code=myCode();return head+`<div class="card" style="text-align:center"><h2>Tu código Goola</h2><p class="muted small" style="margin:6px 0 0">Muéstralo para recibir goolas de otra persona o para que te carguen goolas en la caja de un negocio.</p><div class="qrbox">${qr('GOOLA:U:'+code)}<span class="qrcode">${code}</span></div><button class="btn ghost" data-act="copy" data-t="${code}">${ic('copy')}Copiar código</button></div>`}
   return head+`<div class="finder">${ic('qr','big')}<p>Toma una foto al QR del negocio o de otra persona</p><label class="btn">${ic('cam')}Escanear con la cámara<input type="file" accept="image/*" capture="environment" id="scanfile" hidden></label></div>
-  <div class="or">o escribe el código</div><div class="row"><input id="code" placeholder="Ej. C-4F7K2 o un código de 6 letras" autocapitalize="characters" autocomplete="off" aria-label="Código"><button class="btn sm" data-act="codeGo">Seguir</button></div>
+  <div class="or">o escribe el código</div><div class="row"><input id="code" placeholder="Ej. C-4F7K2 o K7Q2MX" autocapitalize="characters" autocomplete="off" aria-label="Código"><button class="btn sm" data-act="codeGo">Seguir</button></div>
   <p class="muted small" style="margin-top:14px">El código del cobro aparece abajo del QR del negocio y empieza con C-.</p>`;
 }
 function vWallet(){
   const acct=me();const mine=S.tx.filter(t=>t.to===acct||t.from===acct).sort((a,b)=>num(b.ts)-num(a.ts));
   const ords=S.orders.filter(o=>o.user===S.uid).sort((a,b)=>num(b.ts)-num(a.ts));
-  return `${balanceCard(bal(acct))}<div class="note">${ic('info')}<p>Usa tus goolas en la red o cámbialos a pesos con una comisión del ${feeOf()}%. <button class="link" data-act="terms">Ver términos</button></p></div><button class="btn ghost" data-act="cashout" style="margin-top:12px">${ic('cash')}Cambiar goolas a pesos</button>${pendingPurch()}${coList(acct)}
+  return `${heroBal(bal(acct),'')}<div class="note">${ic('info')}<p>Usa tus goolas en la red o cámbialos a pesos con una comisión del ${feeOf()}%. <button class="link" data-act="terms">Ver términos</button></p></div><button class="btn ghost" data-act="cashout" style="margin-top:12px">${ic('cash')}Cambiar goolas a pesos</button>${pendingPurch()}${coList(acct)}
   <div class="sec-h"><h2>Mis pedidos y boletos</h2></div>${ords.length?`<div class="card list">${ords.map(o=>`<button class="li" data-act="openOrder" data-id="${esc(o.id)}"><div class="av">${ic(o.kind==='evento'?'cal':'tag')}</div><div class="mid"><strong>${esc(o.title)}</strong><span>${esc(bizName(o.biz))} · código ${esc(o.code)}</span></div>${pillOf(o.status)}</button>`).join('')}</div>`:'<div class="empty">Cuando compres en el mercado, aquí verás tu código para recoger.</div>'}
   ${(()=>{const cs=S.charges.filter(c=>c.payer===S.uid).sort((a,b)=>num(b.paidAt||b.ts)-num(a.paidAt||a.ts));return cs.length?`<div class="sec-h"><h2>Recibos de pagos con QR</h2></div><div class="card list">${cs.slice(0,30).map(c=>`<button class="li" data-act="receipt" data-k="c" data-id="${esc(c.id)}"><div class="av">${ic('file')}</div><div class="mid"><strong>${esc(bizName(c.biz))}</strong><span>${esc(c.concept||'Cobro')} · ${fmt(c.goolas??c.amount)} goolas${num(c.pesos)?' + $'+fmt(c.pesos)+' efectivo':''}</span></div>${pillOf(chStatus(c))}</button>`).join('')}</div>`:''})()}
   <div class="sec-h"><h2>Movimientos</h2></div>${mine.length?`<div class="card list">${mine.slice(0,60).map(t=>txRow(t,acct)).join('')}</div>`:'<div class="empty">Aún no tienes movimientos.</div>'}`;
@@ -531,9 +631,9 @@ function vPerfil(){
   if(!r)biz=`<p class="muted small" style="margin:6px 0 12px">¿Tienes un negocio? Envía tu solicitud y el equipo Goola la revisa.</p><button class="btn" data-act="regStart">${ic('store')}Dar de alta mi negocio</button>`;
   else if(r.status==='aprobado')biz=`<p style="margin:6px 0 12px"><strong>${esc(r.name)}</strong> ya está activo en Goola. ${pillOf('aprobado')}</p><button class="btn" data-act="asMyBiz" data-id="${esc(r.id)}">Cobrar como mi negocio</button>`;
   else biz=`<p style="margin:6px 0 12px"><strong>${esc(r.name)}</strong> · enviada ${esc(ago(r.ts))} ${pillOf(r.status)}</p>${r.status==='rechazado'?`<button class="btn ghost" data-act="regStart">Enviar otra solicitud</button>`:'<p class="muted small" style="margin:0">Te avisaremos con una notificación cuando la revisen.</p>'}`;
-  return `<div class="prof"><div class="av">${esc(initials(S.name||'G'))}</div><div><h2>${esc(S.name||'Invitado')}</h2><span class="muted small">Tu código: <span class="code">${code}</span></span></div></div>
+  return `<div class="prof"><div class="av">${esc(initials(S.name||'G'))}</div><div><h2>${esc(capName(S.name)||'Invitado')}</h2><span class="muted small">Tu código: <span class="code">${code}</span></span></div></div>
   <div class="card"><h2>Mi negocio</h2>${biz}</div>
-  <div class="card"><h2>Invita y gana</h2><p class="muted small" style="margin:6px 0 10px">Propuesta: 50 goolas para ti y 50 para tu invitado cuando haga su primera compra.</p><div class="row"><input readonly value="GOOLA-${code}" aria-label="Código de invitación"><button class="btn sm ghost" data-act="copy" data-t="GOOLA-${code}">${ic('copy')}Copiar</button></div></div>
+  <div class="card"><h2>Invita y gana</h2><p class="muted small" style="margin:6px 0 10px">Comparte tu código para que tu invitado te encuentre. Las recompensas por invitar llegan en una siguiente versión.</p><div class="row"><input readonly value="GOOLA-${code}" aria-label="Código de invitación"><button class="btn sm ghost" data-act="copy" data-t="GOOLA-${code}">${ic('copy')}Copiar</button></div></div>
   <div class="card list"><button class="li" data-act="notifs"><div class="av">${ic('bell')}</div><div class="mid"><strong>Notificaciones</strong><span>Aprobaciones, pagos y cargas</span></div></button><button class="li" data-act="faq"><div class="av">${ic('help')}</div><div class="mid"><strong>Preguntas frecuentes</strong><span>Cómo funcionan los goolas</span></div></button><button class="li" data-act="feedback"><div class="av">${ic('chat')}</div><div class="mid"><strong>Buzón de quejas y sugerencias</strong><span>Cuéntanos cómo te atendieron en cada negocio</span></div></button><button class="li" data-act="terms"><div class="av">${ic('file')}</div><div class="mid"><strong>Términos y condiciones</strong><span>Cooperativa de consumo Goola</span></div></button><button class="li" data-act="about"><div class="av">${LOGO}</div><div class="mid"><strong>Acerca de Goola</strong><span>Goola significa trueque en zapoteco</span></div></button><button class="li" data-act="editMe"><div class="av">${ic('user')}</div><div class="mid"><strong>Mis datos</strong><span>${esc([S.me?.city,S.me?.state].filter(Boolean).join(', ')||'Ciudad y estado')}</span></div></button><button class="li" data-act="logout"><div class="av">${ic('x')}</div><div class="mid"><strong>Cerrar sesión</strong><span>${esc(S.me?.username||'')}</span></div></button></div>`;
 }
 function tabbar(){const t=S.tab;const b=(id,i,l)=>`<button class="${t===id?'on':''}" data-act="go" data-tab="${id}" ${t===id?'aria-current="page"':''}>${ic(i)}${l}</button>`;
@@ -568,7 +668,7 @@ function vAdmin(){
   const head=`<div class="adm-h"><div><span class="muted small">Cuenta madre · Consorcio Euroamericano</span><h1>${t==='kpis'?kpiTitle():tabs.find(x=>x[0]===t)[1]}</h1></div></div><div class="atabs">${tabs.map(([k,l])=>`<button class="chip ${t===k?'on':''}" data-act="admTab" data-t="${k}">${l}${k==='req'&&pend.length?`<b>${pend.length}</b>`:''}${k==='pur'&&S.purchases.some(p=>p.status==='pendiente')?`<b>${S.purchases.filter(p=>p.status==='pendiente').length}</b>`:''}${k==='alerts'&&S.alerts.some(a=>!a.resolved)?`<b>${S.alerts.filter(a=>!a.resolved).length}</b>`:''}${k==='fb'&&fbNew()?`<b>${fbNew()}</b>`:''}${k==='ret'&&S.cashouts.some(x=>x.status==='pendiente')?`<b>${S.cashouts.filter(x=>x.status==='pendiente').length}</b>`:''}</button>`).join('')}</div>`;
   if(t==='kpis')return head+vKpis();
   if(t==='tablero')return head+vTablero();
-  if(t==='alerts'){const al=S.alerts.slice();return head+(al.length?`<div class="card list">${al.map(a=>`<div class="li" style="align-items:flex-start"><div class="av">${ic('info')}</div><div class="mid"><strong>${a.kind==='monto_alto'?'Movimiento grande':a.kind==='muchas_transferencias'?'Muchas transferencias seguidas':esc(a.kind)}</strong><span>${a.detail.amount?fmt(a.detail.amount)+' goolas · '+esc(KL[a.detail.kind]||a.detail.kind||'')+' · '+esc(acctName(a.detail.from))+' → '+esc(acctName(a.detail.to)):a.detail.user?esc(uname(a.detail.user))+' hizo 10 o más transferencias en una hora':''} · ${esc(ago(a.ts))}</span></div>${a.resolved?'<span class="pill ok">Revisada</span>':`<button class="btn sm ghost" data-act="alertOk" data-id="${esc(a.id)}">Revisada</button>`}</div>`).join('')}</div>`:'<div class="empty">Sin alertas. Aquí aparecen los movimientos de 10,000 goolas o más y las transferencias en ráfaga.</div>')}
+  if(t==='alerts'){const al=S.alerts.slice();return head+(al.length?`<div class="card list">${al.map(a=>`<div class="li" style="align-items:flex-start"><div class="av">${ic('info')}</div><div class="mid"><strong>${esc(ALK[a.kind]||a.kind)}</strong><span>${a.detail.amount?fmt(a.detail.amount)+' goolas · '+esc(KL[a.detail.kind]||a.detail.kind||'')+' · '+esc(acctName(a.detail.from))+' → '+esc(acctName(a.detail.to)):a.kind==='muchos_registros'?esc(a.detail.ultimas_24h)+' cuentas nuevas en 24 horas':a.kind==='posible_granja'?esc(uname(a.detail.user))+' recibió goolas de '+esc(a.detail.cuentas_nuevas)+' cuentas recién creadas':a.kind==='retiro_revisar'?esc(uname(a.detail.user))+' pidió cambiar '+fmt(num(a.detail.goolas))+' goolas a pesos y recibió goolas de cuentas nuevas':a.detail.user?esc(uname(a.detail.user))+' hizo 10 o más transferencias en una hora':''} · ${esc(ago(a.ts))}</span></div>${a.resolved?'<span class="pill ok">Revisada</span>':`<button class="btn sm ghost" data-act="alertOk" data-id="${esc(a.id)}">Revisada</button>`}</div>`).join('')}</div>`:'<div class="empty">Sin alertas. Aquí aparecen los movimientos de 10,000 goolas o más y las transferencias en ráfaga.</div>')}
   if(t==='pur'){const ps=S.purchases.slice();wantNames(ps.map(p=>p.user));return head+`<p class="muted small" style="margin:0 0 12px">Durante el piloto las compras son de prueba: al confirmar, el servidor carga los goolas con el bono escalonado.</p>${ps.length?`<div class="card list">${ps.map(p=>`<div class="li"><div class="av">${ic('buy')}</div><div class="mid"><strong>${esc(uname(p.user))} · ${fmt(p.goolas)} goolas</strong><span>$${fmt(p.mxn)} MXN · bono ${fmt(p.bonus)} · ${esc(ago(p.ts))}</span></div>${p.status==='pendiente'?`<div class="row"><button class="btn sm" data-act="purOk" data-id="${esc(p.id)}">Confirmar</button><button class="btn sm ghost" data-act="purNo" data-id="${esc(p.id)}">Rechazar</button></div>`:pillOf(p.status)}</div>`).join('')}</div>`:'<div class="empty">Sin compras todavía.</div>'}`}
   if(t==='req'){const hist=S.requests.filter(r=>r.status!=='pendiente').sort((a,b)=>num(b.ts)-num(a.ts));
     const row=r=>{const ph=safeImg(r.photos?.[0]);return `<div class="req"><button class="av" data-act="openReq" data-id="${esc(r.id)}" aria-label="Ver perfil">${ph?`<img src="${ph}" alt="">`:`<div>${art(kindOf(r),0)}</div>`}</button><button class="mid" data-act="openReq" data-id="${esc(r.id)}"><strong>${esc(r.name)}</strong><span>${esc(r.giro)} · ${esc(ago(r.ts))}</span></button>${r.status==='pendiente'?`<div class="acts"><button class="btn" data-act="approve" data-id="${esc(r.id)}">Confirmar</button><button class="btn ghost" data-act="reject" data-id="${esc(r.id)}">Eliminar</button></div>`:pillOf(r.status)}</div>`};
@@ -642,7 +742,7 @@ function render(){
   const inApp=S.uid&&S.ready;
   if(!inApp)body=vAuth();else if(S.role==='admin')body=vAdmin();else if(S.role==='negocio')body=vNegocio();
   else body={inicio:vInicio,mercado:vMercado,pagar:vPagar,wallet:vWallet,perfil:vPerfil}[S.tab]();
-  app.innerHTML=(inApp?header():'')+`<main>${body}</main>`+(inApp&&S.role==='usuario'?tabbar():'');app.classList.toggle('wide',inApp&&S.role==='admin');
+  app.innerHTML=(inApp?header():'')+`<main>${body}</main>`+(inApp&&S.role==='usuario'?tabbar():'');app.classList.toggle('wide',inApp&&S.role==='admin');app.classList.toggle('authv',!inApp);
   for(const id in keep){const el=document.getElementById(id);if(el&&id!=='asBiz')el.value=keep[id]}
   if(S.tab==='mercado'&&S.role==='usuario')renderGrid();
   if(S.role==='negocio'&&S.bizTab==='vender')calcSell();
@@ -701,7 +801,7 @@ function buySheet(){
     <label style="margin-top:12px">Monto en pesos<input id="buyMxn" type="number" inputmode="decimal" min="50" value="${m||''}"></label>
     <div class="calc" style="margin-top:12px"><div><span>Pagas</span><span>$${fmt(m)} MXN</span></div><div><span>Goolas</span><span>${fmt(m)}</span></div><div class="bonus"><span>Bono ${pct}%</span><span>+${fmt(bo)}</span></div><div class="tot"><span>Recibes</span><span>${fmt(m+bo)} goolas</span></div></div>
     <h2 style="margin:18px 0 10px">¿Cómo quieres pagar?</h2>
-    <label class="radio ${S.buy.method==='tarjeta'?'on':''}"><input type="radio" name="pm" data-act="buyMethod" data-m="tarjeta" ${S.buy.method==='tarjeta'?'checked':''}><span><b>Solicitar compra</b>En el piloto son goolas de prueba: la cuenta madre confirma tu compra y te llegan al instante.</span></label>
+    <label class="radio ${S.buy.method==='tarjeta'?'on':''}"><input type="radio" name="pm" data-act="buyMethod" data-m="tarjeta" ${S.buy.method==='tarjeta'?'checked':''}><span><b>Solicitar compra</b>En el piloto son goolas de prueba: la cuenta madre revisa tu solicitud y, al confirmarla, te llegan tus goolas.</span></label>
     <label class="radio ${S.buy.method==='caja'?'on':''}" style="margin-top:8px"><input type="radio" name="pm" data-act="buyMethod" data-m="caja" ${S.buy.method==='caja'?'checked':''}><span><b>En la caja de un negocio</b>Paga en efectivo y muestra tu código ${myCode()}; el negocio te carga los goolas.</span></label>
     ${S.buy.method==='tarjeta'?`<button class="btn" style="margin-top:14px" data-act="buyGo" ${m<50?'disabled':''}>Solicitar ${fmt(m+bo)} goolas</button>`:`<button class="btn" style="margin-top:14px" data-act="go" data-tab="pagar" data-mode="mi">Mostrar mi QR</button>`}
     <p class="muted small">Al comprar aceptas los <button class="link" data-act="terms">términos de la cooperativa</button>. Cambiar goolas a pesos tiene una comisión del ${feeOf()}%.</p>`;};
@@ -783,14 +883,14 @@ function vTablero(){
   <div class="cols"><div class="card"><h2>Goolas por ciudad</h2>${bars(byCity.slice(0,12),r=>r.k,r=>r.v)}</div><div class="card"><h2>Personas por estado</h2>${bars(Object.entries(ups).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v),r=>r.k,r=>r.v,'')}</div></div>`;
 }
 function vAuth(){
-  if(!sb)return `<div class="auth"><div class="brand big">${LOGO}<span class="word">Goola</span></div><div class="empty">No se pudo cargar la conexión. Revisa tu internet y recarga la página.</div></div>`;
-  if(S.uid&&!S.ready)return `<div class="auth"><div class="brand big">${LOGO}<span class="word">Goola</span></div><p class="muted" style="text-align:center">Cargando tu wallet…</p></div>`;
+  if(!sb)return `<div class="auth"><div class="brand big">${LOGO_W}<span class="word">Goola</span></div><div class="empty">No se pudo cargar la conexión. Revisa tu internet y recarga la página.</div></div>`;
+  if(S.uid&&!S.ready)return `<div class="auth"><div class="brand big">${LOGO_W}<span class="word">Goola</span></div><p class="muted" style="text-align:center">Cargando tu wallet…</p></div>`;
   const m=S.authMode;
-  return `<div class="auth"><div class="brand big">${LOGO}<span class="word">Goola</span></div><p class="muted" style="text-align:center;margin:0 0 18px">El trueque digital del Consorcio Euroamericano</p>
+  return `<div class="auth"><div class="brand big">${LOGO_W}<span class="word">Goola</span></div><p class="muted tagline" style="text-align:center;margin:0 0 22px">El trueque digital del Consorcio Euroamericano</p>
   <div class="seg"><button class="${m==='login'?'on':''}" data-act="authMode" data-m="login">Entrar</button><button class="${m==='signup'?'on':''}" data-act="authMode" data-m="signup">Crear cuenta</button></div>
   ${m==='login'?`<form class="card stack" data-form="login"><label>Usuario o correo<input id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Contraseña<input id="lPass" type="password" autocomplete="current-password"></label><button class="btn" data-act="login">Entrar</button></form>`
   :`<form class="card stack" data-form="signup"><label>Usuario<input id="sUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej. azul.rodriguez" maxlength="80"><span class="muted small" style="font-weight:500">Letras, números, punto o guion. Con esto entras después.</span></label><label>Nombre y apellido<input id="sName" autocomplete="name" maxlength="60"></label><div class="row"><label style="flex:1">Ciudad<input id="sCity" maxlength="60" value="Oaxaca de Juárez"></label><label style="flex:1">Estado<select id="sState">${ESTADOS.map(e=>`<option ${e==='Oaxaca'?'selected':''}>${e}</option>`).join('')}</select></label></div><label>Contraseña<input id="sPass" type="password" autocomplete="new-password"><span class="muted small" style="font-weight:500">Mínimo 8 caracteres.</span></label><label>Repite la contraseña<input id="sPass2" type="password" autocomplete="new-password"></label><label class="toggle"><input type="checkbox" id="sTerms">Acepto los términos de la cooperativa</label><button type="button" class="link" data-act="terms" style="align-self:flex-start">Leer términos</button><button class="btn" data-act="signup">Crear mi cuenta</button></form>`}
-  <p class="muted small" style="text-align:center">Piloto con goolas de prueba. No se mueve dinero real.</p></div>`;
+  <p class="muted small foot" style="text-align:center;margin-top:16px">Piloto con goolas de prueba. No se mueve dinero real.</p></div>`;
 }
 
 /* ---------- acciones ---------- */
